@@ -1,0 +1,60 @@
+[Script Info]
+Title: Huajuan Ink Lyric Subtitles
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: InkLyric,KaiTi,62,&H00F4EFE0,&H00D8A848,&H5A080808,&H00000000,0,0,0,0,100,100,2,0,1,2.2,0.8,2,120,120,92,1
+Style: InkEcho,KaiTi,48,&H00D9C8A2,&H00D8A848,&H6A080808,&H00000000,0,0,0,0,100,100,2,0,1,1.7,0.4,2,120,120,94,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:31.00,0:00:34.80,InkLyric,,0,0,0,,{\fad(300,360)\blur0.7}我踏遍千山万水
+Dialogue: 0,0:00:35.00,0:00:37.80,InkLyric,,0,0,0,,{\fad(260,320)\blur0.7}赏游这大江南北
+Dialogue: 0,0:00:38.00,0:00:40.80,InkLyric,,0,0,0,,{\fad(260,320)\blur0.7}英雄皆为其沉醉
+Dialogue: 0,0:00:41.00,0:00:44.70,InkLyric,,0,0,0,,{\fad(300,360)\blur0.7}天下装胸怀间
+Dialogue: 0,0:00:45.00,0:00:45.85,InkEcho,,0,0,0,,{\fad(120,160)\blur0.5}登楼台
+Dialogue: 0,0:00:46.00,0:00:46.85,InkEcho,,0,0,0,,{\fad(120,160)\blur0.5}（瞰四野）
+Dialogue: 0,0:00:47.00,0:00:47.45,InkEcho,,0,0,0,,{\fad(80,120)\blur0.4}上九天
+Dialogue: 0,0:00:47.50,0:00:47.95,InkEcho,,0,0,0,,{\fad(80,120)\blur0.4}（揽日月）
+Dialogue: 0,0:00:48.00,0:00:51.75,InkLyric,,0,0,0,,{\fad(260,320)\blur0.7}细数景象洋洋大观
+Dialogue: 0,0:00:52.00,0:00:52.40,InkEcho,,0,0,0,,{\fad(80,100)\blur0.4}下江河
+Dialogue: 0,0:00:52.45,0:00:52.95,InkEcho,,0,0,0,,{\fad(80,100)\blur0.4}（饮清凉）
+Dialogue: 0,0:00:53.00,0:00:54.75,InkEcho,,0,0,0,,{\fad(120,160)\blur0.5}游鳌背
+Dialogue: 0,0:00:55.00,0:01:02.70,InkLyric,,0,0,0,,{\fad(360,480)\blur0.8}素纸勾勒出了画卷
+Dialogue: 0,0:01:03.00,0:01:09.70,InkLyric,,0,0,0,,{\fad(420,520)\blur0.9}山水画卷
+Dialogue: 0,0:01:10.00,0:01:16.00,InkLyric,,0,0,0,,{\fad(420,620)\blur0.9}山水画卷
+Dialogue: 0,0:01:39.00,0:01:40.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}小桥伴流水
+Dialogue: 0,0:01:41.00,0:01:42.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}春风吹雁来
+Dialogue: 0,0:01:43.00,0:01:43.80,InkEcho,,0,0,0,,{\fad(120,160)\blur0.5}垂柳亦蓬茸
+Dialogue: 0,0:01:44.00,0:01:45.80,InkEcho,,0,0,0,,{\fad(120,180)\blur0.5}嗅得杏花开
+Dialogue: 0,0:01:46.00,0:01:48.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}萦绕在 千里外
+Dialogue: 0,0:01:49.00,0:01:50.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}是我的心心念念
+Dialogue: 0,0:01:51.00,0:01:52.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}盼得那月儿圆
+Dialogue: 0,0:01:53.00,0:01:54.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}万家灯火
+Dialogue: 0,0:01:55.00,0:01:57.80,InkLyric,,0,0,0,,{\fad(240,300)\blur0.7}点亮这一副山水画卷
+Dialogue: 0,0:01:58.00,0:01:59.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}展开日月年
+Dialogue: 0,0:02:00.00,0:02:01.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.6}一眼尽览
+Dialogue: 0,0:02:02.00,0:02:05.80,InkLyric,,0,0,0,,{\fad(260,320)\blur0.7}光阴挥毫洒墨
+Dialogue: 0,0:02:06.00,0:02:08.80,InkLyric,,0,0,0,,{\fad(260,320)\blur0.7}书法江山
+Dialogue: 0,0:02:09.00,0:02:12.80,InkLyric,,0,0,0,,{\fad(300,360)\blur0.8}大好河山
+Dialogue: 0,0:02:13.00,0:02:15.80,InkLyric,,0,0,0,,{\fad(300,360)\blur0.8}山水画卷
+Dialogue: 0,0:02:16.00,0:02:19.80,InkLyric,,0,0,0,,{\fad(300,360)\blur0.8}巍峨山川
+Dialogue: 0,0:02:20.00,0:02:21.80,InkLyric,,0,0,0,,{\fad(180,220)\blur0.6}壮丽映满眼里
+Dialogue: 0,0:02:22.00,0:02:23.80,InkLyric,,0,0,0,,{\fad(180,220)\blur0.6}梦似骏马扬蹄
+Dialogue: 0,0:02:24.00,0:02:24.80,InkEcho,,0,0,0,,{\fad(100,140)\blur0.5}我放歌穿越星际
+Dialogue: 0,0:02:25.00,0:02:26.80,InkEcho,,0,0,0,,{\fad(100,160)\blur0.5}自成一派的旋律
+Dialogue: 0,0:02:27.00,0:02:28.80,InkEcho,,0,0,0,,{\fad(100,160)\blur0.5}游天地展开双翼
+Dialogue: 0,0:02:29.00,0:02:30.80,InkEcho,,0,0,0,,{\fad(100,160)\blur0.5}千万里日新月异
+Dialogue: 0,0:02:31.00,0:02:31.40,InkEcho,,0,0,0,,{\fad(60,90)\blur0.4}风光醉
+Dialogue: 0,0:02:31.45,0:02:31.95,InkEcho,,0,0,0,,{\fad(60,90)\blur0.4}好诗意
+Dialogue: 0,0:02:32.00,0:02:34.80,InkLyric,,0,0,0,,{\fad(220,260)\blur0.7}纵横于磅礴大气
+Dialogue: 0,0:02:35.00,0:02:36.80,InkLyric,,0,0,0,,{\fad(180,240)\blur0.7}大气
+Dialogue: 0,0:02:37.00,0:02:38.80,InkLyric,,0,0,0,,{\fad(180,240)\blur0.7}大气
+Dialogue: 0,0:02:39.00,0:02:52.70,InkLyric,,0,0,0,,{\fad(360,520)\blur0.8}纵横于磅礴大气
+Dialogue: 0,0:02:53.00,0:03:00.00,InkLyric,,0,0,0,,{\fad(420,680)\blur0.9}山水画卷

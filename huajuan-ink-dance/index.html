@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        background: #030000;
+        overflow: hidden;
+      }
+
+      #huajuan-ink-dance {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 52%, rgba(82, 0, 0, 0.28), transparent 34%),
+          radial-gradient(ellipse at 22% 30%, rgba(190, 0, 18, 0.18), transparent 18%),
+          linear-gradient(180deg, #080000 0%, #030000 52%, #090000 100%);
+        color: #ffe7c5;
+        font-family: "Noto Sans JP", "Noto Sans CJK SC", "Songti SC", serif;
+      }
+
+      .stage-haze {
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(0deg, rgba(255, 14, 34, 0.045) 0 1px, transparent 1px 8px),
+          linear-gradient(90deg, transparent 0%, rgba(255, 0, 28, 0.08) 48%, transparent 100%);
+        opacity: 0.46;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 58px 36px 78px;
+        border: 4px solid rgba(255, 0, 34, 0.86);
+        box-shadow:
+          0 0 14px rgba(255, 0, 34, 0.86),
+          inset 0 0 12px rgba(255, 0, 34, 0.38);
+        z-index: 8;
+        pointer-events: none;
+      }
+
+      .frame::before,
+      .frame::after {
+        content: "";
+        position: absolute;
+        left: 190px;
+        right: 190px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(255, 0, 34, 0.9), transparent);
+        box-shadow: 0 0 18px rgba(255, 0, 34, 0.9);
+      }
+
+      .frame::before {
+        top: -33px;
+      }
+
+      .frame::after {
+        bottom: -33px;
+      }
+
+      .corner {
+        position: absolute;
+        width: 310px;
+        height: 168px;
+        z-index: 9;
+        pointer-events: none;
+        opacity: 0.92;
+      }
+
+      .corner::before,
+      .corner::after {
+        content: "";
+        position: absolute;
+        border: 5px solid rgba(255, 0, 34, 0.86);
+        border-left-color: transparent;
+        border-bottom-color: transparent;
+        border-radius: 50%;
+        box-shadow: 0 0 14px rgba(255, 0, 34, 0.82);
+      }
+
+      .corner::before {
+        width: 132px;
+        height: 132px;
+        left: 18px;
+        top: 12px;
+        transform: rotate(-38deg);
+      }
+
+      .corner::after {
+        width: 84px;
+        height: 84px;
+        left: 142px;
+        top: 52px;
+        transform: rotate(-22deg);
+      }
+
+      .corner.tl {
+        left: 42px;
+        top: 5px;
+      }
+
+      .corner.tr {
+        right: 42px;
+        top: 5px;
+        transform: scaleX(-1);
+      }
+
+      .corner.bl {
+        left: 42px;
+        bottom: 8px;
+        transform: scaleY(-1);
+      }
+
+      .corner.br {
+        right: 42px;
+        bottom: 8px;
+        transform: scale(-1);
+      }
+
+      .flourish {
+        position: absolute;
+        left: 50%;
+        width: 520px;
+        height: 82px;
+        transform: translateX(-50%);
+        z-index: 9;
+        pointer-events: none;
+      }
+
+      .flourish.top {
+        top: 12px;
+      }
+
+      .flourish.bottom {
+        bottom: 18px;
+        transform: translateX(-50%) scaleY(-1);
+      }
+
+      .flourish span {
+        position: absolute;
+        top: 24px;
+        width: 132px;
+        height: 42px;
+        border-top: 5px solid rgba(255, 0, 34, 0.86);
+        border-radius: 50%;
+        box-shadow: 0 -8px 14px rgba(255, 0, 34, 0.55);
+      }
+
+      .flourish span:nth-child(1) {
+        left: 0;
+        transform: rotate(11deg);
+      }
+
+      .flourish span:nth-child(2) {
+        left: 118px;
+        width: 96px;
+        transform: rotate(-13deg);
+      }
+
+      .flourish span:nth-child(3) {
+        right: 118px;
+        width: 96px;
+        transform: scaleX(-1) rotate(-13deg);
+      }
+
+      .flourish span:nth-child(4) {
+        right: 0;
+        transform: scaleX(-1) rotate(11deg);
+      }
+
+      .fan {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 760px;
+        height: 460px;
+        transform-origin: 50% 92%;
+        opacity: 0;
+        z-index: 4;
+        will-change: transform, opacity;
+      }
+
+      .fan-shadow {
+        position: absolute;
+        left: 112px;
+        bottom: 12px;
+        width: 540px;
+        height: 72px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(255, 0, 34, 0.22), transparent 66%);
+        filter: blur(18px);
+      }
+
+      .fan-surface {
+        position: absolute;
+        left: 0;
+        bottom: 34px;
+        width: 760px;
+        height: 420px;
+        clip-path: polygon(50% 100%, 2% 24%, 8% 11%, 20% 4%, 36% 0%, 52% 0%, 68% 4%, 82% 12%, 95% 28%);
+        background:
+          radial-gradient(circle at 50% 102%, rgba(50, 0, 0, 0.95) 0 14%, transparent 15%),
+          repeating-conic-gradient(from 232deg at 50% 100%, rgba(255, 185, 110, 0.2) 0deg 1.2deg, transparent 1.2deg 6.2deg),
+          radial-gradient(ellipse at 50% 46%, rgba(255, 42, 48, 0.98), rgba(136, 0, 18, 0.96) 58%, rgba(48, 0, 8, 0.88) 100%);
+        border-radius: 52% 52% 8% 8%;
+        box-shadow:
+          0 0 44px rgba(255, 0, 34, 0.58),
+          inset 0 -28px 70px rgba(35, 0, 0, 0.72);
+        transform-origin: 50% 100%;
+      }
+
+      .fan-surface::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(100deg, transparent 0 20%, rgba(255, 255, 255, 0.18) 23%, transparent 29%),
+          repeating-radial-gradient(ellipse at 50% 100%, transparent 0 36px, rgba(255, 102, 100, 0.16) 38px 41px);
+        mix-blend-mode: screen;
+        opacity: 0.6;
+      }
+
+      .fan-rib {
+        position: absolute;
+        left: 379px;
+        bottom: 38px;
+        width: 3px;
+        height: 382px;
+        background: linear-gradient(180deg, rgba(255, 204, 122, 0.8), rgba(88, 0, 0, 0.5));
+        box-shadow: 0 0 8px rgba(255, 0, 34, 0.62);
+        transform-origin: 50% 100%;
+      }
+
+      .fan-pin {
+        position: absolute;
+        left: 356px;
+        bottom: 18px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffcf79, #7b000a 62%, #210000);
+        box-shadow: 0 0 18px rgba(255, 0, 34, 0.86);
+      }
+
+      .fan-glow {
+        position: absolute;
+        left: -80px;
+        top: -30px;
+        width: 900px;
+        height: 540px;
+        background: radial-gradient(ellipse at 50% 54%, rgba(255, 0, 34, 0.2), transparent 66%);
+        filter: blur(24px);
+      }
+
+      .lyrics {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 98px;
+        height: 120px;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        z-index: 18;
+      }
+
+      .lyric {
+        position: absolute;
+        max-width: 1500px;
+        padding: 0 42px;
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 62px;
+        line-height: 1.2;
+        letter-spacing: 3px;
+        white-space: nowrap;
+        color: #ffe7c5;
+        opacity: 0;
+        visibility: hidden;
+        text-shadow:
+          0 0 4px rgba(0, 0, 0, 0.95),
+          0 0 14px rgba(255, 0, 34, 0.9),
+          0 0 30px rgba(255, 0, 34, 0.62);
+      }
+
+      .lyric::before {
+        content: "";
+        position: absolute;
+        left: 3%;
+        right: 3%;
+        top: 50%;
+        height: 52px;
+        transform: translateY(-50%);
+        background: radial-gradient(ellipse, rgba(120, 0, 12, 0.72), transparent 70%);
+        filter: blur(18px);
+        z-index: -1;
+      }
+
+      .lyric.short {
+        font-size: 76px;
+        color: #ffd58a;
+      }
+
+      .lyric.echo {
+        font-size: 50px;
+        color: #ffb8a8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="huajuan-ink-dance" data-composition-id="huajuan-ink-dance" data-start="0" data-width="1920" data-height="1080" data-duration="191">
+      <audio id="song" data-start="0" data-duration="191" data-track-index="0" src="M800002UNIss2iYusb.mp3" data-volume="1"></audio>
+      <div class="stage-haze"></div>
+      <div class="fan" id="fan-a"></div>
+      <div class="fan" id="fan-b"></div>
+      <div class="fan" id="fan-c"></div>
+      <div class="frame"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="flourish top"><span></span><span></span><span></span><span></span></div>
+      <div class="flourish bottom"><span></span><span></span><span></span><span></span></div>
+      <div class="lyrics" id="lyrics"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      var CAPTIONS = [
+        { start: 31.0, end: 34.8, text: "我踏遍千山万水" },
+        { start: 35.0, end: 37.8, text: "赏游这大江南北" },
+        { start: 38.0, end: 40.8, text: "英雄皆为其沉醉" },
+        { start: 41.0, end: 44.7, text: "天下装胸怀间" },
+        { start: 45.0, end: 45.85, text: "登楼台", echo: true },
+        { start: 46.0, end: 46.85, text: "（瞰四野）", echo: true },
+        { start: 47.0, end: 47.45, text: "上九天", echo: true },
+        { start: 47.5, end: 47.95, text: "（揽日月）", echo: true },
+        { start: 48.0, end: 51.75, text: "细数景象洋洋大观" },
+        { start: 52.0, end: 52.4, text: "下江河", echo: true },
+        { start: 52.45, end: 52.95, text: "（饮清凉）", echo: true },
+        { start: 53.0, end: 54.75, text: "游鳌背", echo: true },
+        { start: 55.0, end: 62.7, text: "素纸勾勒出了画卷" },
+        { start: 63.0, end: 69.7, text: "山水画卷", short: true },
+        { start: 70.0, end: 76.0, text: "山水画卷", short: true },
+        { start: 99.0, end: 100.8, text: "小桥伴流水" },
+        { start: 101.0, end: 102.8, text: "春风吹雁来" },
+        { start: 103.0, end: 103.8, text: "垂柳亦蓬茸", echo: true },
+        { start: 104.0, end: 105.8, text: "嗅得杏花开", echo: true },
+        { start: 106.0, end: 108.8, text: "萦绕在 千里外" },
+        { start: 109.0, end: 110.8, text: "是我的心心念念" },
+        { start: 111.0, end: 112.8, text: "盼得那月儿圆" },
+        { start: 113.0, end: 114.8, text: "万家灯火" },
+        { start: 115.0, end: 117.8, text: "点亮这一副山水画卷" },
+        { start: 118.0, end: 119.8, text: "展开日月年" },
+        { start: 120.0, end: 121.8, text: "一眼尽览" },
+        { start: 122.0, end: 125.8, text: "光阴挥毫洒墨" },
+        { start: 126.0, end: 128.8, text: "书法江山" },
+        { start: 129.0, end: 132.8, text: "大好河山" },
+        { start: 133.0, end: 135.8, text: "山水画卷", short: true },
+        { start: 136.0, end: 139.8, text: "巍峨山川" },
+        { start: 140.0, end: 141.8, text: "壮丽映满眼里" },
+        { start: 142.0, end: 143.8, text: "梦似骏马扬蹄" },
+        { start: 144.0, end: 144.8, text: "我放歌穿越星际", echo: true },
+        { start: 145.0, end: 146.8, text: "自成一派的旋律", echo: true },
+        { start: 147.0, end: 148.8, text: "游天地展开双翼", echo: true },
+        { start: 149.0, end: 150.8, text: "千万里日新月异", echo: true },
+        { start: 151.0, end: 151.4, text: "风光醉", echo: true },
+        { start: 151.45, end: 151.95, text: "好诗意", echo: true },
+        { start: 152.0, end: 154.8, text: "纵横于磅礴大气" },
+        { start: 155.0, end: 156.8, text: "大气", short: true },
+        { start: 157.0, end: 158.8, text: "大气", short: true },
+        { start: 159.0, end: 172.7, text: "纵横于磅礴大气" },
+        { start: 173.0, end: 180.0, text: "山水画卷", short: true }
+      ];
+
+      function buildFan(rootId) {
+        var root = document.getElementById(rootId);
+        root.innerHTML = '<div class="fan-glow"></div><div class="fan-shadow"></div><div class="fan-surface"></div><div class="fan-pin"></div>';
+        var angles = [-62, -50, -38, -26, -14, -2, 10, 22, 34, 46, 58];
+        angles.forEach(function (angle) {
+          var rib = document.createElement("div");
+          rib.className = "fan-rib";
+          rib.style.transform = "rotate(" + angle + "deg)";
+          root.appendChild(rib);
+        });
+      }
+
+      buildFan("fan-a");
+      buildFan("fan-b");
+      buildFan("fan-c");
+
+      var lyricsRoot = document.getElementById("lyrics");
+      CAPTIONS.forEach(function (caption, index) {
+        var el = document.createElement("div");
+        el.id = "lyric-" + index;
+        el.className = "lyric" + (caption.short ? " short" : "") + (caption.echo ? " echo" : "");
+        el.textContent = caption.text;
+        lyricsRoot.appendChild(el);
+      });
+
+      var tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      tl.fromTo(".frame", { opacity: 0.45 }, { opacity: 1, duration: 191, ease: "sine.inOut" }, 0);
+      tl.fromTo(".stage-haze", { opacity: 0.28, x: -80 }, { opacity: 0.62, x: 90, duration: 191, ease: "sine.inOut" }, 0);
+      tl.fromTo(".corner, .flourish", { opacity: 0.58 }, { opacity: 1, duration: 191, ease: "sine.inOut" }, 0);
+
+      function fanCycle(id, start, x1, y1, x2, y2, scale1, scale2, r1, r2) {
+        tl.set(id, { opacity: 0, x: x1, y: y1, scale: scale1, rotation: r1 }, start);
+        tl.set(id + " .fan-surface", { scaleX: 0.12, scaleY: 0.86 }, start);
+        tl.set(id + " .fan-rib", { scaleY: 0.42 }, start);
+        tl.to(id, { opacity: 1, duration: 0.55, ease: "power3.out" }, start + 0.05);
+        tl.to(id + " .fan-surface", { scaleX: 1, scaleY: 1, duration: 1.6, ease: "power3.out" }, start + 0.18);
+        tl.to(id + " .fan-rib", { scaleY: 1, duration: 1.35, ease: "power3.out" }, start + 0.25);
+        tl.to(id, { x: x2, y: y2, scale: scale2, rotation: r2, duration: 8.8, ease: "sine.inOut" }, start + 0.35);
+        tl.to(id, { opacity: 0, duration: 0.7, ease: "power2.in" }, start + 9.6);
+      }
+
+      [0, 36, 72, 108, 144, 178].forEach(function (start) {
+        fanCycle("#fan-a", start, -620, 58, -40, -72, 0.42, 0.92, -31, 7);
+      });
+      [12, 48, 84, 120, 156].forEach(function (start) {
+        fanCycle("#fan-b", start, 540, -24, -110, 32, 0.58, 1.02, 25, -11);
+      });
+      [24, 60, 96, 132, 168].forEach(function (start) {
+        fanCycle("#fan-c", start, -160, 145, 260, -34, 0.36, 0.78, -8, 19);
+      });
+
+      CAPTIONS.forEach(function (caption, index) {
+        var id = "#lyric-" + index;
+        var inDur = caption.echo ? 0.12 : 0.32;
+        var outDur = caption.echo ? 0.1 : 0.24;
+        tl.set(id, { visibility: "visible" }, caption.start);
+        tl.fromTo(id, { opacity: 0, y: 26, scale: caption.short ? 0.92 : 0.96, filter: "blur(8px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: inDur, ease: "power3.out" }, caption.start);
+        tl.to(id, { opacity: 0, y: -16, scale: 1.03, filter: "blur(6px)", duration: outDur, ease: "power2.in" }, Math.max(caption.start + inDur, caption.end - outDur));
+        tl.set(id, { opacity: 0, visibility: "hidden" }, caption.end);
+      });
+
+      tl.seek(0);
+      window.__timelines["huajuan-ink-dance"] = tl;
+    </script>
+  </body>
+</html>
